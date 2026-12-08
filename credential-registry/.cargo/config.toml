@@ -1,0 +1,16 @@
+# Cargo configuration for the credential-registry contract.
+#
+# Do NOT set a default [build] target here — that would break `cargo test`,
+# which must run on the native host.
+#
+# To build the WASM contract, use either:
+#   stellar contract build                              (recommended)
+#   STELLAR_CLI_VERSION=30.0.0 cargo build \
+#       --target wasm32v1-none --release                (manual)
+#
+# The wasm32v1-none target requires Rust 1.84+ and must be added with:
+#   rustup target add wasm32v1-none
+
+[target.wasm32v1-none]
+# 128 KiB stack — matches the default Soroban runtime limit.
+rustflags = ["-C", "link-arg=-zstack-size=131072"]
